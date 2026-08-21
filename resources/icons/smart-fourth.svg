@@ -1,0 +1,35 @@
+<svg width="89" height="92" viewBox="0 0 89 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g opacity="0.4" filter="url(#filter0_dddd_100_342)">
+<circle cx="44.5" cy="43.5" r="42.5" fill="white"/>
+</g>
+<path d="M39.3193 43.24C39.2593 43.24 39.2193 43.24 39.1593 43.24C39.0593 43.22 38.9193 43.22 38.7993 43.24C32.9993 43.06 28.6193 38.5 28.6193 32.88C28.6193 27.16 33.2793 22.5 38.9993 22.5C44.7193 22.5 49.3793 27.16 49.3793 32.88C49.3593 38.5 44.9593 43.06 39.3793 43.24C39.3593 43.24 39.3393 43.24 39.3193 43.24ZM38.9993 25.5C34.9393 25.5 31.6193 28.82 31.6193 32.88C31.6193 36.88 34.7393 40.1 38.7193 40.24C38.8393 40.22 39.0993 40.22 39.3593 40.24C43.2793 40.06 46.3593 36.84 46.3793 32.88C46.3793 28.82 43.0593 25.5 38.9993 25.5Z" fill="white"/>
+<path d="M54.0792 43.5C54.0192 43.5 53.9592 43.5 53.8992 43.48C53.0792 43.56 52.2392 42.98 52.1592 42.16C52.0792 41.34 52.5792 40.6 53.3992 40.5C53.6392 40.48 53.8992 40.48 54.1192 40.48C57.0392 40.32 59.3192 37.92 59.3192 34.98C59.3192 31.94 56.8592 29.48 53.8192 29.48C52.9992 29.5 52.3192 28.82 52.3192 28C52.3192 27.18 52.9992 26.5 53.8192 26.5C58.4992 26.5 62.3192 30.32 62.3192 35C62.3192 39.6 58.7192 43.32 54.1392 43.5C54.1192 43.5 54.0992 43.5 54.0792 43.5Z" fill="white"/>
+<path d="M39.3392 65.1C35.4192 65.1 31.4792 64.1 28.4992 62.1C25.7192 60.26 24.1992 57.74 24.1992 55C24.1992 52.26 25.7192 49.72 28.4992 47.86C34.4992 43.88 44.2192 43.88 50.1792 47.86C52.9392 49.7 54.4792 52.22 54.4792 54.96C54.4792 57.7 52.9592 60.24 50.1792 62.1C47.1792 64.1 43.2592 65.1 39.3392 65.1ZM30.1592 50.38C28.2392 51.66 27.1992 53.3 27.1992 55.02C27.1992 56.72 28.2592 58.36 30.1592 59.62C35.1392 62.96 43.5392 62.96 48.5192 59.62C50.4392 58.34 51.4792 56.7 51.4792 54.98C51.4792 53.28 50.4192 51.64 48.5192 50.38C43.5392 47.06 35.1392 47.06 30.1592 50.38Z" fill="white"/>
+<path d="M57.6792 61.5C56.9792 61.5 56.3592 61.02 56.2192 60.3C56.0592 59.48 56.5792 58.7 57.3792 58.52C58.6392 58.26 59.7992 57.76 60.6992 57.06C61.8392 56.2 62.4592 55.12 62.4592 53.98C62.4592 52.84 61.8392 51.76 60.7192 50.92C59.8392 50.24 58.7392 49.76 57.4392 49.46C56.6392 49.28 56.1192 48.48 56.2992 47.66C56.4792 46.86 57.2792 46.34 58.0992 46.52C59.8192 46.9 61.3192 47.58 62.5392 48.52C64.3992 49.92 65.4592 51.9 65.4592 53.98C65.4592 56.06 64.3792 58.04 62.5192 59.46C61.2792 60.42 59.7192 61.12 57.9992 61.46C57.8792 61.5 57.7792 61.5 57.6792 61.5Z" fill="white"/>
+<defs>
+<filter id="filter0_dddd_100_342" x="0" y="0" width="89" height="92" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="0.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.13 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_100_342"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.11 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_100_342" result="effect2_dropShadow_100_342"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2"/>
+<feGaussianBlur stdDeviation="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0"/>
+<feBlend mode="normal" in2="effect2_dropShadow_100_342" result="effect3_dropShadow_100_342"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.02 0"/>
+<feBlend mode="normal" in2="effect3_dropShadow_100_342" result="effect4_dropShadow_100_342"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect4_dropShadow_100_342" result="shape"/>
+</filter>
+</defs>
+</svg>

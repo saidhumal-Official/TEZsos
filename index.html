@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tez Rakshak | Every Second Counts</title>
+  <!-- <link rel="icon" href="resources/logo.svg" type="image/svg+xml"> -->
+  <link rel="icon" href="resources/logo/svg files/Favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet"> -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Lexend:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- ===== AMBULANCE ICON SPRITE (hidden defs, referenced via <use>) ===== -->
+  <svg aria-hidden="true" style="position:absolute; width:0; height:0; overflow:hidden;">
+    <defs>
+      <symbol id="amb-icon-ground" viewBox="0 0 400 260">
+        <ellipse cx="200" cy="228" rx="160" ry="14" fill="#000" opacity="0.08" />
+        <rect x="40" y="90" width="270" height="100" rx="14" fill="#ffffff" stroke="#10131c" stroke-width="4" />
+        <path d="M310 190 L360 190 Q372 190 372 172 L372 140 Q372 118 350 110 L310 110 Z" fill="#ffffff" stroke="#10131c" stroke-width="4" />
+        <path d="M320 118 L346 118 Q356 122 360 138 L360 150 L320 150 Z" fill="#bfe0f5" stroke="#10131c" stroke-width="3" />
+        <rect x="255" y="110" width="45" height="30" rx="4" fill="#bfe0f5" stroke="#10131c" stroke-width="3" />
+        <rect x="40" y="152" width="332" height="20" fill="#fcb700" />
+        <g transform="translate(150,100)">
+          <rect x="-14" y="-4" width="28" height="8" fill="#e03131" />
+          <rect x="-4" y="-14" width="8" height="28" fill="#e03131" />
+        </g>
+        <rect x="70" y="80" width="60" height="12" rx="6" fill="#10131c" />
+        <rect x="76" y="82" width="22" height="8" rx="3" fill="#e03131" />
+        <rect x="102" y="82" width="22" height="8" rx="3" fill="#2f6fed" />
+        <circle cx="110" cy="192" r="24" fill="#10131c" />
+        <circle cx="110" cy="192" r="10" fill="#e5e7eb" />
+        <circle cx="300" cy="192" r="24" fill="#10131c" />
+        <circle cx="300" cy="192" r="10" fill="#e5e7eb" />
+      </symbol>
+
+      <symbol id="amb-icon-hearse" viewBox="0 0 400 260">
+        <ellipse cx="200" cy="228" rx="150" ry="13" fill="#000" opacity="0.08" />
+        <path d="M50 190 L50 150 Q50 130 70 122 L120 108 Q140 100 170 100 L300 100 Q330 100 345 118 L360 150 L360 190 Z" fill="#181818" stroke="#000" stroke-width="3" />
+        <rect x="130" y="112" width="60" height="26" rx="4" fill="#8fa9c9" opacity="0.85" />
+        <rect x="200" y="112" width="90" height="26" rx="4" fill="#8fa9c9" opacity="0.85" />
+        <rect x="50" y="150" width="310" height="10" fill="#3a3a3a" />
+        <circle cx="120" cy="192" r="24" fill="#0b0b0b" />
+        <circle cx="120" cy="192" r="9" fill="#c9c9c9" />
+        <circle cx="300" cy="192" r="24" fill="#0b0b0b" />
+        <circle cx="300" cy="192" r="9" fill="#c9c9c9" />
+      </symbol>
+
+      <symbol id="amb-icon-air" viewBox="0 0 420 260">
+        <ellipse cx="210" cy="205" rx="150" ry="12" fill="#000" opacity="0.08" />
+        <path d="M230 120 L380 96 L386 104 L240 138 Z" fill="#ffffff" stroke="#10131c" stroke-width="4" />
+        <line x1="380" y1="80" x2="380" y2="120" stroke="#10131c" stroke-width="3" />
+        <path d="M70 150 Q60 110 130 100 L220 96 Q260 96 268 128 L266 150 Q260 168 220 168 L110 168 Q78 168 70 150 Z" fill="#ffffff" stroke="#10131c" stroke-width="4" />
+        <path d="M95 118 Q100 106 125 104 L160 104 L162 138 L108 138 Q98 132 95 118 Z" fill="#bfe0f5" stroke="#10131c" stroke-width="3" />
+        <rect x="70" y="140" width="196" height="14" fill="#fcb700" />
+        <g transform="translate(200,122)">
+          <rect x="-10" y="-3" width="20" height="6" fill="#e03131" />
+          <rect x="-3" y="-10" width="6" height="20" fill="#e03131" />
+        </g>
+        <rect x="163" y="86" width="6" height="16" fill="#10131c" />
+        <rect x="40" y="80" width="290" height="6" rx="3" fill="#10131c" />
+        <path d="M85 168 L95 190 L245 190 L255 168" fill="none" stroke="#10131c" stroke-width="5" stroke-linecap="round" />
+        <line x1="110" y1="168" x2="110" y2="188" stroke="#10131c" stroke-width="4" />
+        <line x1="230" y1="168" x2="230" y2="188" stroke="#10131c" stroke-width="4" />
+      </symbol>
+
+      <symbol id="amb-icon-train" viewBox="0 0 460 260">
+        <ellipse cx="230" cy="220" rx="210" ry="12" fill="#000" opacity="0.08" />
+        <rect x="20" y="90" width="200" height="110" rx="18" fill="#ffffff" stroke="#10131c" stroke-width="4" />
+        <rect x="228" y="90" width="200" height="110" rx="18" fill="#ffffff" stroke="#10131c" stroke-width="4" />
+        <rect x="216" y="150" width="16" height="20" fill="#10131c" />
+        <rect x="20" y="168" width="408" height="16" fill="#fcb700" />
+        <rect x="38" y="108" width="34" height="30" rx="5" fill="#bfe0f5" stroke="#10131c" stroke-width="2.5" />
+        <rect x="82" y="108" width="34" height="30" rx="5" fill="#bfe0f5" stroke="#10131c" stroke-width="2.5" />
+        <rect x="126" y="108" width="34" height="30" rx="5" fill="#bfe0f5" stroke="#10131c" stroke-width="2.5" />
+        <rect x="170" y="108" width="34" height="30" rx="5" fill="#bfe0f5" stroke="#10131c" stroke-width="2.5" />
+        <rect x="246" y="108" width="34" height="30" rx="5" fill="#bfe0f5" stroke="#10131c" stroke-width="2.5" />
+        <rect x="290" y="108" width="34" height="30" rx="5" fill="#bfe0f5" stroke="#10131c" stroke-width="2.5" />
+        <rect x="334" y="108" width="34" height="30" rx="5" fill="#bfe0f5" stroke="#10131c" stroke-width="2.5" />
+        <rect x="378" y="108" width="34" height="30" rx="5" fill="#bfe0f5" stroke="#10131c" stroke-width="2.5" />
+        <g transform="translate(120,190)">
+          <rect x="-10" y="-3" width="20" height="6" fill="#e03131" />
+          <rect x="-3" y="-10" width="6" height="20" fill="#e03131" />
+        </g>
+        <circle cx="55" cy="202" r="16" fill="#10131c" />
+        <circle cx="120" cy="202" r="16" fill="#10131c" />
+        <circle cx="330" cy="202" r="16" fill="#10131c" />
+        <circle cx="395" cy="202" r="16" fill="#10131c" />
+      </symbol>
+
+      <symbol id="amb-icon-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" />
+        <path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+
+      <symbol id="amb-icon-team" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6" />
+        <path d="M3.5 20c0-3.6 2.9-6 5.5-6s5.5 2.4 5.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="17.5" cy="7.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.4" />
+        <path d="M14.5 20c.2-2.6 1.7-4.4 3.5-4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="amb-icon-kit" viewBox="0 0 24 24">
+        <rect x="3.5" y="9" width="17" height="11" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6" />
+        <path d="M9 9V7a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6" />
+        <path d="M12 12.2v5M9.5 14.7h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="amb-icon-pin" viewBox="0 0 24 24">
+        <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+        <circle cx="12" cy="9.3" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6" />
+      </symbol>
+
+      <symbol id="amb-icon-phone" viewBox="0 0 24 24">
+        <path d="M6.5 4h3l1.5 4-2 1.4a12 12 0 0 0 5.6 5.6L16 13l4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+      </symbol>
+
+      <symbol id="amb-icon-mail" viewBox="0 0 24 24">
+        <rect x="3.5" y="6" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path d="M4.5 7.5l7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+
+      <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===== HEADER / NAV ===== -->
+  <header class="site-header">
+    <div class="wrapper nav-wrapper">
+      <a class="brand" href="#">
+        <!-- <img src="resources/logo.svg" alt="TEZsos Logo"> -->
+        <!-- <img src="resources/logo/Logomark regular big.png" alt="TEZsos Logo"> -->
+        <img id="main-logo" src="resources/logo/svg files/Combination logo white.svg" alt="TEZsos Logo">
+      </a>
+      <nav class="site-nav desktop-nav">
+        <a href="#">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#why">Why It Matters</a>
+        <a href="#smart-safety">Smart Safety</a>
+        <a href="#ambulance-services" class="ambulance-trigger" id="ambulanceTrigger">Ambulance Services</a>
+        <a href="#stories">Stories & Blogs</a>
+      </nav>
+      <a class="nav-cta" href="#">
+        <img src="resources/CTA Button.svg" alt="Shop Now">
+      </a>
+      <!-- HAMBURGER (MOBILE ONLY) -->
+      <button id="menu-btn" class="menu-btn">
+        ☰
+      </button>
+    </div>
+    </div>
+
+    <!-- AMBULANCE SERVICES DROPDOWN PANEL -->
+    <div class="ambulance-dropdown" id="ambulanceDropdown">
+
+      <!-- MENU VIEW -->
+      <div class="ambulance-view ambulance-menu-view active" data-amb-view-panel="menu">
+        <p class="section-tag">-Ambulance Services</p>
+        <h2>Choose the Right <span>Ambulance Service</span></h2>
+        <p class="section-intro">Fast, reliable emergency transport — on the road, in the air, or on the rails.</p>
+
+        <div class="ambulance-menu-grid">
+          <button type="button" class="ambulance-menu-card amb-open-btn" data-amb-open="ground">
+            <span class="ambulance-menu-icon"><svg><use href="#amb-icon-ground"></use></svg></span>
+            <span class="ambulance-menu-text">
+              <strong>Ground Ambulance</strong>
+              <span>Road ambulances for immediate patient transport</span>
+            </span>
+            <span class="ambulance-menu-arrow">&rarr;</span>
+          </button>
+
+          <button type="button" class="ambulance-menu-card amb-open-btn" data-amb-open="air">
+            <span class="ambulance-menu-icon"><svg><use href="#amb-icon-air"></use></svg></span>
+            <span class="ambulance-menu-text">
+              <strong>Air Ambulance</strong>
+              <span>Fast air medical transport for critical cases</span>
+            </span>
+            <span class="ambulance-menu-arrow">&rarr;</span>
+          </button>
+
+          <button type="button" class="ambulance-menu-card amb-open-btn" data-amb-open="train">
+            <span class="ambulance-menu-icon"><svg><use href="#amb-icon-train"></use></svg></span>
+            <span class="ambulance-menu-text">
+              <strong>Train Ambulance</strong>
+              <span>Medical care during train journeys</span>
+            </span>
+            <span class="ambulance-menu-arrow">&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- GROUND AMBULANCE VIEW -->
+      <div class="ambulance-view ambulance-overview-view" data-amb-view-panel="ground">
+        <button type="button" class="ambulance-panel-back amb-open-btn" data-amb-open="menu">&larr; Ambulance
+          Services</button>
+
+        <div class="ambulance-tabs" data-amb-subtabs>
+          <button type="button" class="ambulance-tab active" data-amb-subtab="overview">Overview</button>
+          <button type="button" class="ambulance-tab" data-amb-subtab="types">Types of Ground Ambulance</button>
+        </div>
+
+        <!-- Ground · Overview -->
+        <div class="ambulance-subview active" data-amb-subpanel="overview">
+          <div class="ambulance-overview-grid">
+            <div class="ambulance-hero-media">
+              <svg class="ambulance-hero-graphic"><use href="#amb-icon-ground"></use></svg>
+            </div>
+            <div class="ambulance-overview-info">
+              <h2>Ground Ambulance Service</h2>
+              <p class="ambulance-overview-lead">Road ambulances for immediate patient transport.</p>
+              <p class="ambulance-overview-desc">
+                Our ground ambulances are equipped with advanced medical equipment and operated by trained
+                professionals to ensure safe and timely transfer of patients.
+              </p>
+
+              <div class="ambulance-features">
+                <div class="ambulance-feature">
+                  <span class="ambulance-feature-icon"><svg><use href="#amb-icon-clock"></use></svg></span>
+                  <span>24/7 Availability</span>
+                </div>
+                <div class="ambulance-feature">
+                  <span class="ambulance-feature-icon"><svg><use href="#amb-icon-team"></use></svg></span>
+                  <span>Trained Medical Team</span>
+                </div>
+                <div class="ambulance-feature">
+                  <span class="ambulance-feature-icon"><svg><use href="#amb-icon-kit"></use></svg></span>
+                  <span>Advanced Equipment</span>
+                </div>
+                <div class="ambulance-feature">
+                  <span class="ambulance-feature-icon"><svg><use href="#amb-icon-pin"></use></svg></span>
+                  <span>Pan India Network</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ambulance-book-card">
+            <form class="ambulance-book-form" data-amb-book="Ground Ambulance">
+              <label class="ambulance-book-label" for="amb-ground-overview-phone">Book Ground Ambulance</label>
+              <div class="ambulance-book-row">
+                <input type="tel" id="amb-ground-overview-phone" placeholder="Enter Mobile Number"
+                  pattern="[0-9]{10}" inputmode="numeric" maxlength="10">
+                <button type="submit" class="cta-btn">Book Ambulance</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Ground · Types -->
+        <div class="ambulance-subview" data-amb-subpanel="types">
+          <h2>Types of Ground Ambulance</h2>
+          <p class="section-intro">Choose the right ambulance for the right need.</p>
+
+          <div class="ambulance-type-list">
+            <div class="ambulance-type-card">
+              <span class="ambulance-type-thumb"><svg><use href="#amb-icon-ground"></use></svg></span>
+              <div class="ambulance-type-info">
+                <h4>Cardiac Ambulance</h4>
+                <p>Equipped with advanced life support equipment for critical patients with heart conditions.</p>
+              </div>
+              <div class="ambulance-type-purpose">
+                <span class="purpose-label">Purpose:</span>
+                <p>For critical care during emergencies.</p>
+              </div>
+            </div>
+
+            <div class="ambulance-type-card">
+              <span class="ambulance-type-thumb"><svg><use href="#amb-icon-ground"></use></svg></span>
+              <div class="ambulance-type-info">
+                <h4>Basic Life Support Ambulance</h4>
+                <p>Basic medical equipment and trained staff to transport stable patients.</p>
+              </div>
+              <div class="ambulance-type-purpose">
+                <span class="purpose-label">Purpose:</span>
+                <p>For stable patients needing basic care.</p>
+              </div>
+            </div>
+
+            <div class="ambulance-type-card">
+              <span class="ambulance-type-thumb"><svg><use href="#amb-icon-hearse"></use></svg></span>
+              <div class="ambulance-type-info">
+                <h4>Hearse Van (Dead Body Ambulance)</h4>
+                <p>Specially designed to transport deceased with dignity and respect.</p>
+              </div>
+              <div class="ambulance-type-purpose">
+                <span class="purpose-label">Purpose:</span>
+                <p>For respectful and dignified transport.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ambulance-book-card">
+            <form class="ambulance-book-form" data-amb-book="Ground Ambulance">
+              <label class="ambulance-book-label" for="amb-ground-types-phone">Book Ground Ambulance</label>
+              <div class="ambulance-book-row">
+                <input type="tel" id="amb-ground-types-phone" placeholder="Enter Mobile Number"
+                  pattern="[0-9]{10}" inputmode="numeric" maxlength="10">
+                <button type="submit" class="cta-btn">Book Ambulance</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- AIR AMBULANCE VIEW -->
+      <div class="ambulance-view ambulance-overview-view" data-amb-view-panel="air">
+        <button type="button" class="ambulance-panel-back amb-open-btn" data-amb-open="menu">&larr; Ambulance
+          Services</button>
+
+        <div class="ambulance-overview-grid">
+          <div class="ambulance-hero-media">
+            <svg class="ambulance-hero-graphic"><use href="#amb-icon-air"></use></svg>
+          </div>
+          <div class="ambulance-overview-info">
+            <h2>Air Ambulance Service</h2>
+            <p class="ambulance-overview-lead">Fast air medical transport for critical cases.</p>
+            <p class="ambulance-overview-desc">
+              Our air ambulances ensure quick transfer of patients from remote or critical locations to advanced
+              medical facilities.
+            </p>
+
+            <div class="ambulance-features">
+              <div class="ambulance-feature">
+                <span class="ambulance-feature-icon"><svg><use href="#amb-icon-clock"></use></svg></span>
+                <span>24/7 Availability</span>
+              </div>
+              <div class="ambulance-feature">
+                <span class="ambulance-feature-icon"><svg><use href="#amb-icon-kit"></use></svg></span>
+                <span>ICU Setup</span>
+              </div>
+              <div class="ambulance-feature">
+                <span class="ambulance-feature-icon"><svg><use href="#amb-icon-team"></use></svg></span>
+                <span>Expert Medical Team</span>
+              </div>
+              <div class="ambulance-feature">
+                <span class="ambulance-feature-icon"><svg><use href="#amb-icon-pin"></use></svg></span>
+                <span>Pan India Network</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ambulance-book-card">
+          <form class="ambulance-book-form" data-amb-book="Air Ambulance">
+            <label class="ambulance-book-label" for="amb-air-phone">Book Air Ambulance</label>
+            <div class="ambulance-book-row">
+              <input type="tel" id="amb-air-phone" placeholder="Enter Mobile Number" pattern="[0-9]{10}"
+                inputmode="numeric" maxlength="10">
+              <button type="submit" class="cta-btn">Book Ambulance</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- TRAIN AMBULANCE VIEW -->
+      <div class="ambulance-view ambulance-overview-view" data-amb-view-panel="train">
+        <button type="button" class="ambulance-panel-back amb-open-btn" data-amb-open="menu">&larr; Ambulance
+          Services</button>
+
+        <div class="ambulance-overview-grid">
+          <div class="ambulance-hero-media">
+            <svg class="ambulance-hero-graphic"><use href="#amb-icon-train"></use></svg>
+          </div>
+          <div class="ambulance-overview-info">
+            <h2>Train Ambulance Service</h2>
+            <p class="ambulance-overview-lead">Medical care during train journeys.</p>
+            <p class="ambulance-overview-desc">
+              Our train ambulance service provides medical support to passengers during long-distance train travel.
+            </p>
+
+            <div class="ambulance-features">
+              <div class="ambulance-feature">
+                <span class="ambulance-feature-icon"><svg><use href="#amb-icon-kit"></use></svg></span>
+                <span>On-board Medical Care</span>
+              </div>
+              <div class="ambulance-feature">
+                <span class="ambulance-feature-icon"><img src="resources/icons/alert.svg" alt=""></span>
+                <span>Emergency Response</span>
+              </div>
+              <div class="ambulance-feature">
+                <span class="ambulance-feature-icon"><svg><use href="#amb-icon-team"></use></svg></span>
+                <span>Trained Medical Staff</span>
+              </div>
+              <div class="ambulance-feature">
+                <span class="ambulance-feature-icon"><svg><use href="#amb-icon-pin"></use></svg></span>
+                <span>PAN India Coverage</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ambulance-book-card">
+          <form class="ambulance-book-form" data-amb-book="Train Ambulance">
+            <label class="ambulance-book-label" for="amb-train-phone">Book Train Ambulance</label>
+            <div class="ambulance-book-row">
+              <input type="tel" id="amb-train-phone" placeholder="Enter Mobile Number" pattern="[0-9]{10}"
+                inputmode="numeric" maxlength="10">
+              <button type="submit" class="cta-btn">Book Ambulance</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILE SLIDE-MENU -->
+    <nav class="mobile-nav" id="mobileNav">
+      <div class="mobile-header">
+        <!-- <img src="resources/logo.svg" class="mobile-logo" alt="TEZsos Logo"> -->
+        <img src="resources/logo/svg files/R symbol black.svg" class="mobile-logo" alt="TEZsos Logo">
+        <button class="close-btn" id="closeNav">×</button>
+      </div>
+
+      <div class="mobile-links">
+        <a href="#">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#why">Why It Matters</a>
+        <a href="#smart-safety">Smart Safety</a>
+        <a href="#ambulance-services" id="mobileAmbulanceLink" class="amb-open-btn" data-amb-open="menu">Ambulance Services</a>
+        <a href="#stories">Stories & Blogs</a>
+      </div>
+
+      <div class="mobile-footer">
+        <div class="footer-left">
+          <p>Follow Us</p>
+          <div class="footer-icons-grid">
+            <div class="icons">
+              <div class="icon-col">
+                <img src="resources/icons/instagram.svg" alt="instagram">
+                <span>Instagram</span>
+              </div>
+              <div class="icon-col">
+                <img src="resources/icons/facebook.svg" alt="facebook">
+                <span>Facebook</span>
+              </div>
+            </div>
+
+
+            <div class="footer-right">
+              <div class="icons">
+                <div class="icon-col">
+                  <img src="resources/icons/twitter-square.svg" alt="twitter">
+                  <span>twitter</span>
+                </div>
+                <div class="icon-col">
+                  <img src="resources/icons/youtube.svg" alt="youtube">
+                  <span>youtube</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <video class="hero-video" autoplay muted loop playsinline>
+      <!-- Replace with actual hero video -->
+      <source src="resources/Bike_Ladakh.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-content">
+      <h2>Because in an accident, speed saves lives</h2>
+      <!-- <h1>Every Second Counts <span>TEZsos Saves Lives!</span></h1> -->
+      <h1>India's Intelligent Energency Response Network </h1>
+       <h1> <span>Tez Rakshak Saves Lives!</span></h1>
+      <p class="hero-desc">
+        India’s only Automatic Crash Detection &amp; Emergency Alert System for two wheelers.
+        Instantly notifies ambulances, and your loved ones the moment a crash happens.
+      </p>
+      <div class="hero-actions">
+        <a class="cta-btn" href="#quote">Register Now</a>
+        <a class="ghost-btn" href="#how-it-works">
+          <div class="ghost-btn-img">
+            <img src="resources/icons/Vector.svg" alt="" />
+          </div>
+          See How It Works
+        </a>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="section about">
+    <div class="wrapper about-content">
+      <div class="about-text">
+        <!-- <h2>What is TEZsos?</h2> -->
+        <!-- <p class="section-tag">-What is TEZsos?</p> -->
+        <p class="section-tag">What is Tez Rakshak?</p>
+        <h2>Built for India. <h2><span>Designed to Save Lives.</span></h2></h2>
+        <p>
+          Every day, hundreds of riders are lost because help arrives too late. Tez Rakshak changes that.
+          Our Sensor fusion app and IoT based safety system automatically detects crashes in real time using advanced sensors and GPS,
+          then sends instant alerts to emergency contacts, nearby ambulances, and your chosen hospitals.
+        </p>
+        <p class="highlight">We act fast. No confusion. No delays. Just help when it’s needed most.</p>
+        <div class="mission">
+          <h4>Our Mission</h4>
+          <p>
+            To build a connected safety network where no rider is ever left alone on the road.
+          </p>
+        </div>
+      </div>
+      <div class="about-card">
+        <!-- <img src="resources/Mask group.svg" alt="Rider"> -->
+        <img src="resources/about-bike.png" alt="Rider">
+        <div class="pill">IoT Powered • Real time Protection</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section id="how-it-works" class="how-it-works">
+    <div class="container">
+      <div class="hiw-header">
+        <div>
+          <p class="section-tag">-How It Works</p>
+          <h2>How Tez Rakshak Keeps <span>You Safe</span></h2>
+        </div>
+        <div class="hiw-arrows">
+          <button type="button" class="hiw-arrow-btn" id="hiwSlideLeft" aria-label="Previous">&lsaquo;</button>
+          <button type="button" class="hiw-arrow-btn" id="hiwSlideRight" aria-label="Next">&rsaquo;</button>
+        </div>
+      </div>
+
+      <div class="hiw-slider-wrapper">
+        <div class="hiw-slider" id="hiwSlider">
+          <div class="hiw-card">
+            <div class="hiw-card-media">
+              <img src="resources/detects impact.png" alt="Tez Rakshak app detecting a crash">
+            </div>
+            <div class="hiw-card-content">
+              <h3>CRASH DETECTION</h3>
+              <p>Tez Rakshak uses intelligent crash detection technology IOT based and sensor fusion app to
+                identify a potential two wheeler accident and trigger an emergency response when it matters most.
+              </p>
+            </div>
+          </div>
+
+          <div class="hiw-card">
+            <div class="hiw-card-media">
+              <img src="resources/instant alerts.png" alt="Tez Rakshak app sending an instant alert">
+            </div>
+            <div class="hiw-card-content">
+              <h3>SENDS INSTANT ALERTS</h3>
+              <p>Once a crash is detected, your exact GPS coordinates and vital details are sent instantly to your
+                registered contacts and emergency services via Tez Rakshak cloud.</p>
+            </div>
+          </div>
+
+          <div class="hiw-card">
+            <div class="hiw-card-media">
+              <img src="resources/ambulance service.png" alt="Ambulance crew responding to an accident">
+            </div>
+            <div class="hiw-card-content">
+              <h3>AMBULANCE INSTANT ALERT SYSTEM</h3>
+              <p>When an accident happens, the ambulance network knows. Tez Rakshak can send accident alerts to
+                connected ambulance services, helping initiate emergency response faster and reducing the
+                critical gap between an accident and medical assistance.</p>
+            </div>
+          </div>
+
+          <div class="hiw-card">
+            <div class="hiw-card-media">
+              <img src="resources/blackspots.png" alt="Map of accident black spots">
+            </div>
+            <div class="hiw-card-content">
+              <h3>INDIA’S FIRST ACCIDENT BLACK SPOT MAP</h3>
+              <p>Tez Rakshak identifies and maps accident-prone locations, helping riders understand high risk
+                zones and make safer decisions on the road.</p>
+            </div>
+          </div>
+
+          <div class="hiw-card">
+            <div class="hiw-card-media">
+              <img src="resources/theft detection.png" alt="Unauthorized movement of a parked motorcycle">
+            </div>
+            <div class="hiw-card-content">
+              <h3>ANTI THEFT DETECTION</h3>
+              <p>Tez Rakshak detects unauthorized movement when the ignition is off, sends instant alerts,
+                tracks your vehicle's live position, and notifies emergency contacts when needed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== WHY IT MATTERS ===== -->
+  <section id="why" class="section why">
+  <div class="wrapper why-layout">
+
+    <div class="bento-media">
+      <div class="media-column left">
+        <figure class="media-item bento1">
+          <img src="resources/bento1.svg" alt="Crashed sport bike on road">
+        </figure>
+
+        <div class="merged images">
+          <figure class="media-item wide bento2">
+            <img src="resources/car-crassh2.jpg" alt="Emergency responders assisting rider">
+          </figure>
+
+          <figure class="media-item bento3">
+            <img src="resources/bike-crash1.jpg" alt="Motorcycle leaning on race track">
+          </figure>
+        </div>
+
+        <figure class="media-item bento4">
+          <video autoplay muted loop playsinline>
+            <source src="resources/bike-crash3.mp4" type="video/mp4">
+          </video>
+        </figure>
+      </div>
+
+      <div class="media-column right">
+        <figure class="media-item bento5">
+          <img src="resources/car-crash.jpg" alt="Car crash on forest">
+        </figure>
+
+        <figure class="media-item bento6">
+          <img src="resources/bento5.svg" alt="Motorcyclist sliding on track">
+        </figure>
+      </div>
+    </div>
+
+    <aside class="why-panel">
+
+      <p class="section-tag">Why It Matters</p>
+
+      <h2>
+        The Accident Happens in Seconds.
+        <span> The Response Can’t Take Minutes.</span>
+      </h2>
+
+      <p class="lead">
+        A crash is only the beginning of an emergency.
+      </p>
+
+      <p class="lead">
+        When communication is delayed, the location is unclear or nobody knows
+        what to do next, critical time can be lost.
+      </p>
+
+      <p class="section-tag">The Response Gap</p>
+
+      <ul class="why-list">
+
+        <li>
+          <span class="icon" aria-hidden="true">
+            <img src="resources/icons/call-recieved.svg" alt="">
+          </span>
+          <span>
+            <strong>Delayed Communication</strong><br>
+            An accident can happen before anyone can report it.
+          </span>
+        </li>
+
+        <li>
+          <span class="icon" aria-hidden="true">
+            <img src="resources/icons/location.svg" alt="">
+          </span>
+          <span>
+            <strong>Location Uncertainty</strong><br>
+            Finding the exact crash location can delay the arrival of help.
+          </span>
+        </li>
+
+        <li>
+          <span class="icon" aria-hidden="true">
+            <img src="resources/icons/bystander.svg" alt="">
+          </span>
+          <span>
+            <strong>Bystander Hesitation</strong><br>
+            People at the scene may not know who to call or what action to take.
+          </span>
+        </li>
+
+      </ul>
+
+      <p class="lead">
+        <span class="accent">
+          Detect. Locate. Alert.
+        </span>
+        One smart system, faster emergency response.
+      </p>
+
+      <p class="lead">
+        From the moment a crash happens to the moment help is activated —
+        <span class="accent">Tez Rakshak is built to reduce the response gap.</span>
+      </p>
+
+
+
+        <div class="survival-card">
+          <p>We’re not just detecting crashes </p>
+          <strong>We’re engineering survival.</strong>
+        </div>
+        <a class="cta-btn highlight" href="#blog">
+          <strong>Learn More About India’s Road Safety Crisis</strong>
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== SMART SAFETY ===== -->
+  <section id="smart-safety" class="smart">
+    <!-- <img class="smart-bg" src="/resources/bento1.svg" alt="Smart Safety Background"> -->
+    <div class="smart-bg">
+      <img src="resources/bike-background.JPG" alt="Motorcycle accident response">
+    </div>
+
+    <div class="smart-content">
+      <div class="smart-content-header">
+        <h2>Smart Safety <span>Smarter Roads</span></h2>
+        <p>
+          From delivery riders and daily commuters to families and fleet operators Tez Rakshak keeps everyone protected.
+          Our system transforms road safety from reactive to proactive  ensuring every second counts.
+        </p>
+      </div>
+
+      <div class="smart-grid">
+        <div class="smart-card">
+          <div class="icon">
+            <img src="resources/icons/smart-first.svg" alt="Impact Icon" />
+          </div>
+          AI powered crash detection
+        </div>
+        <div class="smart-card">
+          <div class="icon">
+            <img src="resources/icons/smart-second.svg" alt="Impact Icon" />
+          </div>Real time location tracking
+        </div>
+        <div class="smart-card">
+          <div class="icon">
+            <img src="resources/icons/smart-third.svg" alt="Impact Icon" />
+          </div>
+          Automatic emergency dispatch
+        </div>
+        <div class="smart-card">
+          <div class="icon">
+            <img src="resources/icons/smart-fourth.svg" alt="Impact Icon" />
+          </div>
+          Family notifications
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== STORIES ===== -->
+  <section id="stories" class="section stories">
+    <div class="wrapper">
+      <p class="section-tag">Real Stories & Blogs</p>
+      <h2>Built for Riders Inspired<span> by Lives Saved</span></h2>
+      <p>Hear from real riders and families who faced emergencies  and how faster alerts could have changed everything.
+        Tez Rakshak is built for them, and for every rider who deserves to reach home safe.</p>
+      <!-- <div class="stories-media">
+        <div class="stories-caption">
+          <h3>On-ground voices.</h3>
+          <p>Listen to families and riders who rely on TEZsos to feel safe every time someone heads out on two wheels.</p>
+        </div>
+      </div> -->
+      <div class="story-slider-wrapper">
+        <button class="slide-btn left" id="slideLeft">‹</button>
+
+        <div class="story-slider" id="storySlider">
+          <div class="story-grid">
+            <div class="story-card">
+              <img src="resources/story-card1.svg" alt="Rahul’s Journey">
+              <article class="story-card-content">
+                <h3>Rahul’s Journey</h3>
+                <p>“Every second mattered. If we had this technology, help would have arrived faster.”</p>
+                <span>- Family, New Delhi</span>
+              </article>
+            </div>
+            <div class="story-card">
+              <img src="resources/story-card2.svg" alt="Priya's Close Call">
+              <article class="story-card-content">
+                <h3>Priya's Close Call</h3>
+                <p>"I was unconscious. No one knew where I was. This system could save countless lives."</p>
+                <span>— Accident survivor, Mumbai</span>
+              </article>
+            </div>
+            <div class="story-card">
+              <img src="resources/story-card3.svg" alt="A Mother's Hope">
+              <article class="story-card-content">
+                <h3>A Mother's Hope</h3>
+                <p>"Every parent's nightmare is getting that call. Tez Rakshak gives me peace of mind."</p>
+                <span>— Family of a delivery rider</span>
+              </article>
+            </div>
+
+            <!-- </div> -->
+            <!-- <div class="story-grid"> -->
+            <div class="story-card">
+              <img src="resources/story-card4.svg" alt="Motorcyclist sliding on track">
+              <article class="story-card-content">
+                <h3>The Golden Hour: Why Every Second Matters After a Crash</h3>
+                <p>When a rider crashes, survival hinges on the speed of help. The first 60 minutes, or the golden hour,
+                  can mean the difference between life and death. This post explores what occurs during this critical
+                  time and how technology like Tez Rakshak is improving outcomes.</p>
+              </article>
+            </div>
+            <div class="story-card">
+              <img src="resources/story-card5.svg" alt="Motorcyclist sliding on track">
+              <article class="story-card-content">
+                <h3>Smart Helmets, Smart Bikes: The Future of Road Safety</h3>
+                <p>Today’s riders have access to more than just speed and style. With IoT based helmets, crash sensors,
+                  and GPS tracking, bikes are becoming intelligent partners on the road. Here’s how smart safety devices
+                  are reducing response time and saving lives across India.</p>
+              </article>
+            </div>
+            <div class="story-card">
+              <img src="resources/story-card6.svg" alt="Motorcyclist sliding on track">
+              <article class="story-card-content">
+                <h3>How to Prepare for a Long Ride  Safety Checklist for Riders</h3>
+                <p>Before you hit the highway, a few small checks can make a big difference. From gear inspection to
+                  emergency contacts, here’s a complete safety checklist every rider should follow before starting a
+                  long trip”</p>
+              </article>
+            </div>
+          </div>
+          <!-- </div> -->
+        </div>
+        <button class="slide-btn right" id="slideRight">›</button>
+      </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="section faq-section">
+    <div class="wrapper">
+      <p class="section-tag">FAQs</p>
+      <h2>Frequently Asked <span>Questions</span></h2>
+      <p class="section-intro">Everything you need to know about how Tez Rakshak keeps you safe.</p>
+
+      <div class="faq-grid" id="faqGrid">
+        <div class="faq-card">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span class="faq-num">01</span>
+            <span class="faq-question-text">What is TEZ RAKSHAK?</span>
+            <span class="faq-chevron"><svg><use href="#icon-chevron-down"></use></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>TEZ RAKSHAK is an intelligent emergency response system designed to detect serious incidents and
+                instantly alert emergency services and your trusted contacts—ensuring help reaches you when every
+                second matters.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span class="faq-num">02</span>
+            <span class="faq-question-text">How does TEZ RAKSHAK work?</span>
+            <span class="faq-chevron"><svg><use href="#icon-chevron-down"></use></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>It uses IoT based sensor fusion to continuously monitor your ride. The moment it identifies a
+                potential accident, it automatically triggers an emergency response and shares your exact GPS
+                location with your contacts.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span class="faq-num">03</span>
+            <span class="faq-question-text">Does TEZ RAKSHAK work automatically?</span>
+            <span class="faq-chevron"><svg><use href="#icon-chevron-down"></use></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Yes. Detection and alerting happen automatically in the background  you don't need to press a
+                button or unlock your phone for it to work.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span class="faq-num">04</span>
+            <span class="faq-question-text">What types of emergencies can it detect?</span>
+            <span class="faq-chevron"><svg><use href="#icon-chevron-down"></use></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>It's built to identify sudden falls, high impact collisions, and abnormal riding patterns that
+                typically indicate a two wheeler accident.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span class="faq-num">05</span>
+            <span class="faq-question-text">What happens after an incident is detected?</span>
+            <span class="faq-chevron"><svg><use href="#icon-chevron-down"></use></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Your exact GPS coordinates and ride details are sent instantly to your registered emergency
+                contacts and, where connected, nearby ambulance services via the Tez Rakshak cloud.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span class="faq-num">06</span>
+            <span class="faq-question-text">What if it detects an accident by mistake?</span>
+            <span class="faq-chevron"><svg><use href="#icon-chevron-down"></use></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>You'll get a short window to cancel a false alarm before any alert is sent, so accidental triggers
+                won't unnecessarily worry your contacts.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span class="faq-num">07</span>
+            <span class="faq-question-text">Do I need internet for TEZ RAKSHAK to work?</span>
+            <span class="faq-chevron"><svg><use href="#icon-chevron-down"></use></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Detection runs on your device, but an active data connection is needed to send alerts and share
+                your live location with contacts and responders.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span class="faq-num">08</span>
+            <span class="faq-question-text">How accurate is the detection system?</span>
+            <span class="faq-chevron"><svg><use href="#icon-chevron-down"></use></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Our sensor fusion and crash detection technology is tuned for high accuracy, though   like any
+                sensor based system  it can't guarantee detection in every scenario.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card faq-extra">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span class="faq-num">09</span>
+            <span class="faq-question-text">Will this drain my phone battery?</span>
+            <span class="faq-chevron"><svg><use href="#icon-chevron-down"></use></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>No. Tez Rakshak is optimized to run efficiently in the background, so it can monitor your ride
+                without noticeably draining your battery.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card faq-extra">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span class="faq-num">10</span>
+            <span class="faq-question-text">Is my data safe?</span>
+            <span class="faq-chevron"><svg><use href="#icon-chevron-down"></use></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Yes. Your data is handled in compliance with India's Digital Personal Data Protection (DPDP) Act
+                and used strictly for emergency alerts and service functionality.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card faq-extra">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span class="faq-num">11</span>
+            <span class="faq-question-text">Who receives my emergency alerts?</span>
+            <span class="faq-chevron"><svg><use href="#icon-chevron-down"></use></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Alerts go to the emergency contacts you've added and, where relevant, connected ambulance and
+                emergency response services.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card faq-extra">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span class="faq-num">12</span>
+            <span class="faq-question-text">Can I choose who gets notified?</span>
+            <span class="faq-chevron"><svg><use href="#icon-chevron-down"></use></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Yes. You can add, edit, or remove your emergency contacts at any time, so you're always in control
+                of who's notified.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card faq-extra">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span class="faq-num">13</span>
+            <span class="faq-question-text">Is TEZ RAKSHAK only for riders?</span>
+            <span class="faq-chevron"><svg><use href="#icon-chevron-down"></use></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>It's built primarily for two wheeler riders, but it also protects the families who wait for them
+                and the fleet operators who manage riders at scale.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card faq-extra">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span class="faq-num">14</span>
+            <span class="faq-question-text">How is TEZ RAKSHAK unique among safety apps?</span>
+            <span class="faq-chevron"><svg><use href="#icon-chevron-down"></use></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Unlike apps that need you to manually raise an SOS, Tez Rakshak detects crashes automatically and
+                turns road safety from reactive to proactive.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card faq-extra">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span class="faq-num">15</span>
+            <span class="faq-question-text">Can TEZ RAKSHAK be used across India?</span>
+            <span class="faq-chevron"><svg><use href="#icon-chevron-down"></use></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Yes. Tez Rakshak, including its ambulance and emergency response network, is designed to work
+                across India.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card faq-extra">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span class="faq-num">16</span>
+            <span class="faq-question-text">Is TEZ RAKSHAK free?</span>
+            <span class="faq-chevron"><svg><use href="#icon-chevron-down"></use></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Tez Rakshak runs on an active subscription. Some features may be available for free, while
+                continued full protection requires an active plan.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card faq-extra">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span class="faq-num">17</span>
+            <span class="faq-question-text">How do I get started?</span>
+            <span class="faq-chevron"><svg><use href="#icon-chevron-down"></use></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Register on our website with your details  once set up, Tez Rakshak starts protecting your rides
+                right away.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card faq-extra">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span class="faq-num">18</span>
+            <span class="faq-question-text">What is the long term vision of TEZ RAKSHAK?</span>
+            <span class="faq-chevron"><svg><use href="#icon-chevron-down"></use></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>To build a connected safety network across India where no rider is ever left alone on the road,
+                and help always arrives when every second counts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-view-more-wrap">
+        <button type="button" class="faq-view-more" id="faqViewMoreBtn">
+          <span class="faq-view-more-label">View More</span>
+          <span class="faq-view-more-icon"><svg><use href="#icon-chevron-down"></use></svg></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="section newsletter">
+    <div class="newsletter-bg">
+      <img src="resources/newslteer-bike3.JPG" alt="Newsletter background">
+      <div class="newsletter-overlay"></div>
+    </div>
+
+    <div class="wrapper newsletter-grid">
+      <div class="newsletter-left">
+        <h2>Stay Updated</h2>
+        <h3>Subscribe to our newsletter to get latest news on your inbox.</h3>
+      </div>
+
+      <div class="newsletter-right">
+        <form class="newsletter-form">
+          <label for="email" class="sr-only">Email</label>
+          <input id="email" type="email" placeholder="Enter your email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+  </section>
+
+  <!-- ===== REGISTER MODAL ===== -->
+  <div id="registerModal" class="register-modal">
+    <div class="register-overlay"></div>
+    <div class="register-container">
+      <button id="closeRegister" class="close-register"> x </button> <!-- &times; -->
+      <div class="register-content">
+        <div class="register-form-section">
+          <h2>Register Now and <span class="highlight-text">Unlock Your Discount</span></h2>
+          <p class="register-sub">Don't miss out. Register now and grab your upto 20% discount instantly.</p>
+
+          <form id="registerForm">
+            <div class="form-group">
+              <label for="reg-name">Name <span class="required">*</span></label>
+              <input type="text" id="reg-name" placeholder="Enter Your Name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-email">Email <span class="required">*</span></label>
+              <input type="email" id="reg-email" placeholder="Enter Email Address" required>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-phone">Phone Number (optional)</label>
+              <input type="tel" id="reg-phone" placeholder="Enter your number">
+            </div>
+
+            <button type="submit" class="submit-btn">Submit <span>&rarr;</span></button>
+          </form>
+        </div>
+
+        <div class="register-image-section">
+          <!-- <div class="device-wrapper"> -->
+          <img src="resources/bike-background-big.svg" class="register-bg">
+          <img src="resources/bike-register.png" alt="Tez Rakshak Device on Bike">
+          <!-- </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="wrapper footer-grid">
+      <div class="footer-brand">
+        <!-- <img src="resources/white-logo.svg" alt="TEZsos Logo"> -->
+        <!-- <img src="resources/logo/wordlogo white.png" alt="TEZsos Logo"> -->
+        <img src="resources/logo/svg files/wordlogo white.svg" alt="TEZsos Logo">
+        <h3>Because Every Second Counts</h3>
+        <p>India’s first automatic crash detection and emergency alert system for two-wheelers. Saving lives through
+          technology, one rider at a time.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Twitter"><img src="resources/icons/twitter-square.svg" alt="twitter"></a>
+          <a href="https://www.facebook.com/Tezrakshak" aria-label="Facebook" target="_blank" rel="noopener noreferrer"> <img src="resources/icons/facebook.svg" alt="Facebook"></a>
+          <a href="https://www.instagram.com/tezrakshak" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img src="resources/icons/instagram.svg" alt="Instagram"></a>
+          <a href="https://youtube.com/@tezrakshak" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><img src="resources/icons/youtube.svg" alt="YouTube"> </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#why">Why It Matters</a></li>
+          <li><a href="#smart-safety">Smart Safety</a></li>
+          <li><a href="#ambulance-services" class="amb-open-btn" data-amb-open="menu">Ambulance Services</a></li>
+          <li><a href="#stories">Real Stories</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact" id="quote">
+        <h4>Contact Us</h4>
+        <p>Email: contact@tezrakshak.com</p>
+        <p>Contact Us: 8655997103</p>
+        <img src="resources/makeinindia.svg" alt="make in india">
+      </div>
+    </div>
+    <!-- <p class="footer-note">© 2025 Copyright, All Rights Reserved, Made by TEZsos 🤍</p> -->
+    <p class="footer-note">© 2025 Copyright, All Rights Reserved, Made by Tez Rakshak 🤍</p>
+
+    <div class="footer-emergency-bar">
+      <div class="wrapper footer-emergency-inner">
+        <div class="footer-emergency-left">
+          <span class="footer-emergency-brand">
+            <img src="resources/logo/svg files/Logomark regular.svg" alt="Tez Rakshak">
+            Tez Rakshak
+          </span>
+          <span class="footer-emergency-tag">Emergency. Anytime. Anywhere.</span>
+        </div>
+
+        <div class="footer-emergency-info">
+
+          <span><svg><use href="#amb-icon-clock"></use></svg> 24x7 Emergency Support</span>
+        </div>
+
+        <div class="footer-emergency-follow">
+          <span>Follow Us</span>
+          <div class="footer-socials">
+            <a href="https://www.facebook.com/Tezrakshak" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><img src="resources/icons/facebook.svg" alt="Facebook"></a>
+            <a href="https://www.instagram.com/tezrakshak" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img src="resources/icons/instagram.svg" alt="Instagram"></a>
+            <a href="#" aria-label="Twitter"><img src="resources/icons/twitter-square.svg" alt="twitter"></a>
+            <a href="https://youtube.com/@tezrakshak" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><img src="resources/icons/youtube.svg" alt="YouTube"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-notification">
+    <div class="toast-icon">✓</div>
+    <div class="toast-message">Subscribed successfully!</div>
+  </div>
+
+  <!-- Register Toast Notification -->
+  <div id="registerToast" class="toast-notification register-toast">
+    <div class="toast-icon">✓</div>
+    <div class="toast-message">Registration successful!</div>
+  </div>
+  <script src="script.js" defer></script>
+
+  <!-- Floating Contact Buttons -->
+<div class="floating-contact">
+
+  <!-- WhatsApp -->
+  <!-- <a href="https://wa.me/918655997103"
+     class="floating-btn whatsapp-btn"
+     target="_blank"
+     aria-label="WhatsApp">
+    <img src="resources/WhatsApp.svg.webp" alt="WhatsApp">
+  </a>
+
+   Email -->
+  <!-- <a href="mailto:contact@tezrakshak.com"
+     class="floating-btn email-btn"
+     aria-label="Email">
+    <img src="resources/email.webp" alt="Email">
+  </a> --> 
+
+<div class="contact-widget">
+  <a href="https://wa.me/918655997103" target="_blank" class="contact-item">
+    <div class="contact-icon whatsapp">
+      <img src="resources/WhatsApp.svg.webp" alt="WhatsApp">
+    </div>
+    <span>Chat with us!</span>
+  </a>
+
+  <div class="contact-divider"></div>
+
+  <a href="tel:+918655997103" class="contact-item">
+    <div class="contact-icon phone">
+      <img src="resources/phone-call.svg" alt="Call">
+    </div>
+    <span>Call us</span>
+  </a>
+</div>
+</div>
+</body>
+
+</html>
+

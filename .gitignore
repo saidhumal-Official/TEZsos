@@ -1,0 +1,15 @@
+# Environment / secrets
+.env
+.env.local
+
+# Dependencies
+node_modules/
+
+# Build artifacts
+main
+server.exe
+tezsos-mail
+*.exe
+
+# OS junk
+.DS_Store
